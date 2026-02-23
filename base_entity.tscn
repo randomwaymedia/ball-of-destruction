@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://2wj7thtduw70"]
+
+[ext_resource type="AudioStream" uid="uid://2viv4r33c55w" path="res://assets/pottery_clang.wav" id="1_05h8c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4wswe"]
+resource_local_to_scene = true
+size = Vector2(49.375, 46.5625)
+
+[node name="BaseEntity" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_4wswe")
+
+[node name="Label" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="HitSoundPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_05h8c")

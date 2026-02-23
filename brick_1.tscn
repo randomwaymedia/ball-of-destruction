@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://bo3la5j7rhe0t"]
+
+[ext_resource type="PackedScene" uid="uid://2wj7thtduw70" path="res://base_entity.tscn" id="1_0gena"]
+[ext_resource type="Texture2D" uid="uid://bmdlvfk0vninh" path="res://assets/RedBlockFX.png" id="2_fm0ol"]
+[ext_resource type="Script" uid="uid://ox1062adqi8o" path="res://BaseEntity.gd" id="2_fygr7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fm0ol"]
+resource_local_to_scene = true
+size = Vector2(128, 124)
+
+[node name="BaseEntity" instance=ExtResource("1_0gena")]
+script = ExtResource("2_fygr7")
+hp = 2
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("2_fm0ol")
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(1, -2)
+shape = SubResource("RectangleShape2D_fm0ol")
+
+[node name="Label" parent="." index="2"]
+offset_left = -39.0
+offset_top = -57.0
+offset_right = 43.0
+offset_bottom = -2.0

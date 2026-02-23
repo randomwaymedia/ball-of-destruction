@@ -1,0 +1,104 @@
+[gd_scene load_steps=12 format=3 uid="uid://bl4yodv5ehasy"]
+
+[ext_resource type="Script" uid="uid://b4fpb5rn3kml2" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://bttn7tgjc232k" path="res://assets/background.png" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://cj4ogatcum1ip" path="res://assets/wall-2.png" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://bo3la5j7rhe0t" path="res://brick_1.tscn" id="2_lquwl"]
+[ext_resource type="PackedScene" uid="uid://cxg4cq0rvp14l" path="res://brick_22.tscn" id="3_7mycd"]
+[ext_resource type="PackedScene" uid="uid://dp4psc285auap" path="res://launcher.tscn" id="3_h2yge"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h2yge"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+size = Vector2(40, 700)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(40, 700)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lquwl"]
+size = Vector2(450, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
+size = Vector2(450, 20)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_ig7tw")
+entity_scenes = Array[PackedScene]([ExtResource("2_lquwl"), ExtResource("3_7mycd")])
+spacing = 1
+
+[node name="GameContainer" type="SubViewportContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 415.0
+offset_top = 10.0
+offset_right = 865.0
+offset_bottom = 710.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameViewport" type="SubViewport" parent="GameContainer"]
+handle_input_locally = false
+size = Vector2i(450, 700)
+render_target_update_mode = 4
+
+[node name="GameWorld" type="Node2D" parent="GameContainer/GameViewport"]
+
+[node name="Walls" type="Node2D" parent="GameContainer/GameViewport/GameWorld"]
+
+[node name="LeftWall" type="StaticBody2D" parent="GameContainer/GameViewport/GameWorld/Walls"]
+physics_material_override = SubResource("PhysicsMaterial_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameContainer/GameViewport/GameWorld/Walls/LeftWall"]
+position = Vector2(0, 350)
+shape = SubResource("RectangleShape2D_h2yge")
+debug_color = Color(0.4979298, 0.4863413, 0.93783206, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="GameContainer/GameViewport/GameWorld/Walls/LeftWall"]
+position = Vector2(10, 350)
+texture = ExtResource("2_1bvp3")
+
+[node name="RIghtWall" type="StaticBody2D" parent="GameContainer/GameViewport/GameWorld/Walls"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameContainer/GameViewport/GameWorld/Walls/RIghtWall"]
+z_index = 2
+position = Vector2(450, 350)
+shape = SubResource("RectangleShape2D_1bvp3")
+debug_color = Color(0.17541459, 0.11632197, 0.2337488, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="GameContainer/GameViewport/GameWorld/Walls/RIghtWall"]
+position = Vector2(440, 350)
+texture = ExtResource("2_1bvp3")
+
+[node name="TopWall" type="StaticBody2D" parent="GameContainer/GameViewport/GameWorld/Walls"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameContainer/GameViewport/GameWorld/Walls/TopWall"]
+z_index = 2
+position = Vector2(225, 0)
+shape = SubResource("RectangleShape2D_lquwl")
+debug_color = Color(0.027829392, 0.16333273, 0.24481001, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="GameContainer/GameViewport/GameWorld/Walls/TopWall"]
+position = Vector2(225, 10)
+rotation = 1.5707964
+texture = ExtResource("2_1bvp3")
+
+[node name="DeadZone" type="Area2D" parent="GameContainer/GameViewport/GameWorld/Walls"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameContainer/GameViewport/GameWorld/Walls/DeadZone"]
+position = Vector2(225, 710)
+shape = SubResource("RectangleShape2D_0xm2m")
+debug_color = Color(6.768387e-08, 0.07309396, 0.09303375, 0.41960785)
+
+[node name="BricksContainer" type="Node2D" parent="GameContainer/GameViewport/GameWorld"]
+
+[node name="Launcher" parent="GameContainer/GameViewport/GameWorld" instance=ExtResource("3_h2yge")]
+position = Vector2(225, 670)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(649, 362)
+scale = Vector2(1.021875, 1.0361111)
+texture = ExtResource("2_0xm2m")

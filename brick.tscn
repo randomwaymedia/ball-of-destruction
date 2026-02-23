@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://cjp2l3xof4x3c"]
+
+[ext_resource type="Script" uid="uid://xs3xvweh4idj" path="res://brick.gd" id="1_5p85m"]
+[ext_resource type="Texture2D" uid="uid://s7dx3tcuakck" path="res://assets/brick_1.png" id="1_awxk8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_awxk8"]
+size = Vector2(49, 48)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5p85m"]
+
+[node name="Brick" type="StaticBody2D" groups=["brick"]]
+script = ExtResource("1_5p85m")
+
+[node name="BrickTexture" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+texture_filter = 2
+texture_repeat = 1
+texture = ExtResource("1_awxk8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_awxk8")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -23.0
+offset_top = -47.0
+offset_right = 25.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(1, 1, 0.23921569, 1)
+theme_override_font_sizes/font_size = 10
+label_settings = SubResource("LabelSettings_5p85m")
