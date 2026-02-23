@@ -6,9 +6,7 @@
 resource_local_to_scene = true
 size = Vector2(49.375, 46.5625)
 
-[node name="BaseEntity" type="StaticBody2D"]
-
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="BaseEntity" type="StaticBody2D" groups=["bricks"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_4wswe")

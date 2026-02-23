@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://bd5vjbmjvhd2c"]
+
+[ext_resource type="PackedScene" uid="uid://csx82qdpwy3dm" path="res://brick_entity.tscn" id="1_e27x7"]
+[ext_resource type="Texture2D" uid="uid://dwi12hk72bke0" path="res://brick_gold-2.png" id="2_g2otr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2otr"]
+resource_local_to_scene = true
+size = Vector2(49.375, 46.5625)
+
+[node name="BaseEntity" instance=ExtResource("1_e27x7")]
+
+[node name="CollisionShape2D" parent="." index="0"]
+shape = SubResource("RectangleShape2D_g2otr")
+
+[node name="BrickGold2" type="Sprite2D" parent="." index="4"]
+position = Vector2(-0.18750083, -0.7131909)
+scale = Vector2(0.053159337, 0.054195594)
+texture = ExtResource("2_g2otr")

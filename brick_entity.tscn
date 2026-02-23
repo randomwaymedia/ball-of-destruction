@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://csx82qdpwy3dm"]
+
+[ext_resource type="PackedScene" uid="uid://2wj7thtduw70" path="res://base_entity.tscn" id="1_kun3v"]
+[ext_resource type="Script" uid="uid://cvmw8aqjtat3d" path="res://brick_entity.gd" id="2_5pktn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5pktn"]
+resource_local_to_scene = true
+size = Vector2(49.375, 46.5625)
+
+[node name="BaseEntity" instance=ExtResource("1_kun3v")]
+script = ExtResource("2_5pktn")
+
+[node name="CollisionShape2D" parent="." index="0"]
+shape = SubResource("RectangleShape2D_5pktn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="3"]

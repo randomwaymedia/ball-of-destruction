@@ -1,6 +1,6 @@
-# BaseEntity.gd
+# base_entity.gd
 extends StaticBody2D
-class_name BaseEntity # 다른 스크립트에서 상속받을 수 있도록 이름 지정
+class_name BaseEntity
 
 var final_scale = Vector2.ONE
 @export var hp: int = 1:
@@ -11,58 +11,55 @@ var final_scale = Vector2.ONE
 @onready var label = $Label
 @onready var hit_sound_player = $HitSoundPlayer
 
-
 func _ready():
-	add_to_group("bricks") # 모든 엔티티를 bricks 그룹에 넣어 Main에서 일괄 제어 
+	add_to_group("bricks") 
 	update_ui()
 
 func hit():
-	print("Hit! 소리 재생 시도")
-	print("연결된 사운드 파일: ", hit_sound_player.stream)
-	hit_sound_player.play()
-	print("소리 성공?")
+	if hit_sound_player:
+		hit_sound_player.play() 
 	
 	hp -= 1
 	if hp <= 0:
-		on_destroyed()
+		on_destroyed() 
 	else:
-		update_ui()
+		update_ui() 
 
 func update_ui():
 	if label:
-		label.text = str(hp)
+		label.text = str(hp) 
 
 func on_destroyed():
-	visible = false
-	# 충돌 레이어를 꺼서 공이 더 이상 부딪히지 않게 합니다.
+	visible = false 
 	collision_layer = 0 
-	collision_mask = 0
-
-	# 2. 소리가 재생 중이라면 끝날 때까지 기다립니다.
+	collision_mask = 0 
 	if hit_sound_player and hit_sound_player.playing:
-		await hit_sound_player.finished	
-	queue_free()
+		await hit_sound_player.finished 
+	queue_free() 
 
 func move_down():
-	var target_y = position.y + 64 # 이동 간격 [cite: 11]
+	var target_y = position.y + 64 
 	var tween = create_tween()
-	# [cite_start]위치 이동 및 크기 연출 [cite: 11]
-	tween.tween_property(self, "position:y", target_y, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	self.scale = final_scale * 0.9
-	tween.parallel().tween_property(self, "scale", final_scale, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "position:y", target_y, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT) 
+	self.scale = final_scale * 0.9 
+	tween.parallel().tween_property(self, "scale", final_scale, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT) 
 
+# 자식 클래스들이 각자의 노드에 맞춰 크기를 조절할 수 있도록 개선
 func apply_auto_scale(target_size_px: int):
-	# 1. 현재 스프라이트의 텍스처 크기를 가져옵니다.
-	var sprite = $Sprite2D
-	if sprite and sprite.texture:
-		var current_width = sprite.texture.get_size().x * sprite.scale.x
-		print (current_width)
+	# 자식 씬에서 $Sprite2D나 $AnimatedSprite2D 중 있는 것을 찾음
+	var visual_node = get_node_or_null("Sprite2D")
+	if not visual_node:
+		visual_node = get_node_or_null("AnimatedSprite2D")
+	
+	if visual_node:
+		var raw_width = 0.0
+		if visual_node is Sprite2D and visual_node.texture:
+			raw_width = visual_node.texture.get_size().x 
+		elif visual_node is AnimatedSprite2D and visual_node.sprite_frames:
+			var frame0 = visual_node.sprite_frames.get_frame_texture(visual_node.animation, 0)
+			if frame0: raw_width = frame0.get_size().x
 		
-		# 2. 목표 크기(예: 50px) 대비 현재 크기의 비율을 계산합니다.
-		# 만약 이미지가 100px인데 목표가 50px라면 비율은 0.5가 됩니다.
-		var new_scale = target_size_px / current_width
-		print ("new_scale: ", new_scale)
-		
-		# 3. 계산된 비율을 적용합니다.
-		final_scale = Vector2(new_scale, new_scale) # 계산된 비율 저장
-		self.scale = final_scale # 즉시 적용
+		if raw_width > 0:
+			var new_scale = float(target_size_px) / raw_width 
+			final_scale = Vector2(new_scale, new_scale) 
+			self.scale = final_scale 

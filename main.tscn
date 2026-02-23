@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bttn7tgjc232k" path="res://assets/background.png" id="2_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://cj4ogatcum1ip" path="res://assets/wall-2.png" id="2_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://bo3la5j7rhe0t" path="res://brick_1.tscn" id="2_lquwl"]
-[ext_resource type="PackedScene" uid="uid://cxg4cq0rvp14l" path="res://brick_22.tscn" id="3_7mycd"]
+[ext_resource type="PackedScene" uid="uid://bd5vjbmjvhd2c" path="res://brick_2.tscn" id="3_7mycd"]
 [ext_resource type="PackedScene" uid="uid://dp4psc285auap" path="res://launcher.tscn" id="3_h2yge"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h2yge"]
